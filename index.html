@@ -13,7 +13,7 @@
   --bg:#f6f6f4; --surface:#ffffff; --ink:#1c1f1c; --muted:#62675f; --line:#e9e9e5;
   --green:#4f7a2a; --green-mid:#96C45A; --green-soft:#ededea; --green-softer:#f4f4f1;
   --bordeaux:#8c1d40; --orange:#e9832a; --orange-text:#8a3d00; --orange-soft:#fde6cf;
-  --foot-bg:#5f2825; --foot-bar:#4c060b;
+  --cream:#faf6f0; --foot-bg:#5f2825; --foot-bar:#4c060b;
   --soil:#6b4a33; --soil-2:#5a3d2a;
   --font:"Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
   --r-xl:20px; --r-lg:14px; --r-md:10px;
@@ -653,7 +653,7 @@ main{padding:22px 28px 40px;display:flex;flex-direction:column;gap:18px;min-widt
 .fk{border-radius:999px;font-weight:700}
 .fk.k0{background:#F0A33C;color:#fff}.fk.k5{background:#B596D8;color:#fff}.fk.k1{background:#8DB85A;color:#fff}.fk.k3{background:#5B7F9E;color:#fff}.fk.k2{background:#A3485F;color:#fff}
 .nw-list{display:flex;flex-direction:column;gap:14px}
-.nw{container-type:inline-size;position:relative;display:flex;flex-direction:column;gap:20px;padding:20px 0 0 20px;background:#faf6f0;border-radius:24px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.nw{container-type:inline-size;position:relative;display:flex;flex-direction:column;gap:20px;padding:20px 0 0 20px;background:var(--cream);border-radius:24px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .nw:hover,.nw:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,20,20,.1)}
 .nw-tag{position:relative;z-index:1;align-self:flex-start;border:1px solid;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:600;line-height:1.3}
 .nw-txt{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;padding-right:20px}
@@ -1460,8 +1460,7 @@ const NEWS=[
  {t:'Hitzewelle angekündigt: So schützt ihr den Acker',k:'Wetter',d:'Mulchen, morgens gießen, Schatten für empfindliche Kulturen.',weather:'duerre'},
  {t:'Nachtfrost möglich: Vlies bereitlegen',k:'Wetter',d:'Empfindliche Kulturen abends abdecken und morgens wieder aufdecken.',weather:'frost'},
  {t:'Anmeldung zum Erntefest ist offen',k:'Termin',d:'Feiert eure Ernte mit Familien und Nachbarschaft.',w:[34,39]},
- {t:'Fortbildungsprogramm Herbst ist online',k:'Fortbildung',d:'Neu: Webinar zum Winterfest-Machen des Ackers.',w:[33,42]},
- {t:'Eure Ferienhelfer*innen als AckerBuddy anmelden',k:'Programm',d:'Organisiert Ferienbetreuung für euren Schulacker mit Gießplan, Schlüssel und Ernte in den Ferien.',img:'news_giesskanne.png',w:[24,28]}
+ {t:'Fortbildungsprogramm Herbst ist online',k:'Fortbildung',d:'Neu: Webinar zum Winterfest-Machen des Ackers.',w:[33,42]}
 ];
 /* News-Karte (Figma 327:4155): Kategorie-Tag, Titel, Teaser, optional Illustration rechts, Pfeil unten rechts */
 const NEWS_TAG={Programm:['AckerOrga','#bca3ce','#442c56'],Tipp:['Acker-Tipp','#C9E0A8','#2f5a14'],Termin:['Termin','#F6E08F','#5e4a05'],Forum:['Forum','#B9D6EE','#1d4a70'],Rezept:['Rezept','#F9C08A','#7a3300'],Wetter:['Wetter','#BFE3DA','#164a40'],Fortbildung:['Fortbildung','#CBD2F2','#28337a']};
