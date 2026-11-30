@@ -467,16 +467,7 @@ main{padding:22px 28px 40px;display:flex;flex-direction:column;gap:18px;min-widt
 .ufs .ic{z-index:1}
 .ufs{margin-top:0!important;flex:1;min-width:200px;max-width:320px}
 @media (max-width:1100px){.ulay{grid-template-columns:1fr}.uplan{position:static}.fachgrid,.fachgrid.small{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:28px;display:flex;flex-direction:column;gap:24px}
-.partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.partners[hidden]{display:none}.allarrow{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--ink);transition:background .2s,border-color .2s,transform .2s}.allarrow:hover,.allarrow:focus-visible{background:#eef4e4;border-color:#c9d6b8;transform:translateX(2px)}.allarrow .ic{width:18px;height:18px}
-.pgroup h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:14px}
-.plogos{display:flex;gap:32px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 24px;min-height:100px}
-.plogos img{width:auto;display:block}
-.flinks{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.flinks nav{display:flex;gap:20px;flex-wrap:wrap}
-.flinks a{color:var(--muted);text-decoration:none}
-.flinks a:hover{color:var(--green);text-decoration:underline}
-@media (max-width:760px){.partners{grid-template-columns:1fr}}
+.allarrow{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--ink);transition:background .2s,border-color .2s,transform .2s}.allarrow:hover,.allarrow:focus-visible{background:#eef4e4;border-color:#c9d6b8;transform:translateX(2px)}.allarrow .ic{width:18px;height:18px}
 .xcard{display:grid;grid-template-columns:80px minmax(0,1fr) 18px;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 14px 10px 10px;text-decoration:none;color:var(--ink);transition:box-shadow .15s}
 .xcard:hover,.xcard:focus-visible{box-shadow:var(--shadow)}
 .xpic{height:68px;border-radius:12px;background:#ececea;display:grid;place-items:center;overflow:hidden}
@@ -916,6 +907,26 @@ a.xc3:hover .xc3-go,.xc3-go:hover{transform:translateX(2px)}
 .wk-cnt{font-size:13px;background:#eef0ea;border-radius:999px;padding:1px 9px;vertical-align:3px;margin-left:8px;font-weight:600}
 @media (max-width:760px){.uhead{grid-template-columns:1fr}.uhead-b{padding:0 18px 18px}}
 .ex2{gap:16px}
+/* Footer (Figma: UX-Design, Node 327:3762) */
+.foot2{margin-top:56px;background:rgba(95,40,37,.9);color:#fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:24px}
+.f2-top{display:flex;justify-content:space-between;align-items:center;gap:32px 40px;padding:12px 24px;flex-wrap:wrap}
+.f2-left{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.f2-contact{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.f2-link{display:flex;align-items:center;gap:4px;color:#fff;text-decoration:none;font-size:16px;line-height:1.25;border-bottom:1px solid #fff;padding-bottom:2px}
+.f2-link svg{width:24px;height:24px;flex:none}
+.f2-link:hover{opacity:.8}
+.f2-addr{font-style:normal;font-size:16px;line-height:1.25;display:flex;flex-direction:column;gap:4px;min-width:156px}
+.f2-addr b{font-weight:600}
+.f2-partners{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.f2-pg h2{font-size:14px;font-weight:600;color:#fff;margin:0 0 12px}
+.f2-logos{display:flex;gap:12px}
+.f2-logo{width:130px;height:71px;background:#fff;border-radius:14px;padding:9px;display:grid;place-items:center}
+.f2-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.f2-bar{background:#4c060b;border-radius:24px;padding:24px;display:flex;gap:40px;align-items:center;font-size:14px;font-weight:600;flex-wrap:wrap}
+.f2-bar a{color:#fff;text-decoration:none}
+.f2-bar a:hover{text-decoration:underline}
+.f2-bar a:focus-visible,.f2-link:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media (max-width:760px){.f2-top{padding:8px}.f2-bar{gap:20px;padding:18px 20px}}
 </style>
 </head>
 <body>
@@ -1067,15 +1078,21 @@ a.xc3:hover .xc3-go,.xc3-go:hover{transform:translateX(2px)}
     <div id="pageUnterricht" class="page" hidden></div>
     <div id="pageProfil" class="page" hidden></div>
     <div id="pageMe" class="page" hidden></div>
-    <footer class="foot">
-      <div class="partners">
-        <div class="pgroup"><h2>Hauptpartner Deutschland</h2><div class="plogos"><img src="img/p_aldi.png" alt="ALDI SÜD" height="64"><img src="img/p_aok.png" alt="AOK – Die Gesundheitskasse" height="44"></div></div>
-        <div class="pgroup"><h2>Hauptpartner Schweiz</h2><div class="plogos"><img src="img/p_aqtivator.png" alt="aqtivator" height="40"><img src="img/p_postcode.png" alt="Postcode Lotterie" height="22"></div></div>
+    <footer class="foot2" aria-label="Fußbereich">
+      <div class="f2-top">
+        <div class="f2-left">
+          <div class="f2-contact">
+            <a href="tel:+493075765279" class="f2-link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>+49 30 75765279</a>
+            <a href="mailto:info@acker.co" class="f2-link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>info@acker.co</a>
+          </div>
+          <address class="f2-addr"><b>Acker e. V.</b><span>Bessemerstraße 2–14<br>12103 Berlin<br>Deutschland</span></address>
+        </div>
+        <div class="f2-partners">
+          <div class="f2-pg"><h2>Partner in Deutschland</h2><div class="f2-logos"><span class="f2-logo"><img src="img/p_aldi.png" alt="ALDI SÜD"></span><span class="f2-logo"><img src="img/p_aok.png" alt="AOK – Die Gesundheitskasse"></span></div></div>
+          <div class="f2-pg"><h2>Partner der Schweiz</h2><div class="f2-logos"><span class="f2-logo"><img src="img/p_aqtivator.png" alt="aqtivator"></span><span class="f2-logo"><img src="img/p_postcode.png" alt="Postcode Lotterie"></span></div></div>
+        </div>
       </div>
-      <div class="flinks">
-        <span>© 2026 Acker e. V.</span>
-        <nav aria-label="Rechtliches"><a href="#" data-action="legal" data-t="Impressum">Impressum</a><a href="#" data-action="legal" data-t="Datenschutz">Datenschutz</a><a href="#" data-action="legal" data-t="Barrierefreiheit">Barrierefreiheit</a><a href="#" data-action="legal" data-t="Kontakt">Kontakt</a></nav>
-      </div>
+      <nav class="f2-bar" aria-label="Rechtliches"><a href="#" data-action="legal" data-t="Impressum">Impressum</a><a href="#" data-action="legal" data-t="Datenschutz">Datenschutz</a><span>© 2026 Acker</span></nav>
     </footer>
   </main>
 </div>
@@ -2339,7 +2356,7 @@ function renderWissen(){
      <div class="fcards row">${fb.map(fbCard).join('')}</div></section>
    </div>`;
 }
-function showPage(p){state.page=p;document.getElementById('pageStart').hidden=p!=='start';document.getElementById('pageWissen').hidden=p!=='wissen';document.getElementById('pageUnterricht').hidden=p!=='unterricht';document.getElementById('pageProfil').hidden=p!=='profil';document.getElementById('pageMe').hidden=p!=='me';document.querySelector('header.head').hidden=p!=='start';document.querySelector('.foot .partners').hidden=p!=='start';
+function showPage(p){state.page=p;document.getElementById('pageStart').hidden=p!=='start';document.getElementById('pageWissen').hidden=p!=='wissen';document.getElementById('pageUnterricht').hidden=p!=='unterricht';document.getElementById('pageProfil').hidden=p!=='profil';document.getElementById('pageMe').hidden=p!=='me';document.querySelector('header.head').hidden=p!=='start';
   document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.page===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(p==='wissen')renderWissen();if(p==='unterricht')renderUnterricht();if(p==='profil')renderProfil();if(p==='me')renderMe();window.scrollTo({top:0});}
 /* ---------- Unterricht ---------- */
