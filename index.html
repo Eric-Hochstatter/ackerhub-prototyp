@@ -652,14 +652,18 @@ main{padding:22px 28px 40px;display:flex;flex-direction:column;gap:18px;min-widt
 .fcols .fmeta .frec{color:#8a2b1d!important;font-weight:600}
 .fk{border-radius:999px;font-weight:700}
 .fk.k0{background:#F0A33C;color:#fff}.fk.k5{background:#B596D8;color:#fff}.fk.k1{background:#8DB85A;color:#fff}.fk.k3{background:#5B7F9E;color:#fff}.fk.k2{background:#A3485F;color:#fff}
-.nv-list{display:flex;flex-direction:column;gap:14px}
-.nv{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;border-radius:22px;text-decoration:none;color:#fff;transition:transform .2s,box-shadow .2s}
-.nv:hover,.nv:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(30,40,20,.14)}
-.nv h4{font-size:17px;line-height:1.3;font-weight:700;padding-right:40px}
-.nv p{font-size:14.5px;line-height:1.5;opacity:.92}
-.nv-more{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;margin-top:2px}.nv-more .ic{width:14px;height:14px;stroke-width:2}
-.nv-ic{position:absolute;top:16px;right:16px}.nv-ic .ic{width:32px;height:32px;stroke-width:1.1}
-.nv-g{background:#9DC66A}.nv-p{background:#B596D8}.nv-b{background:#5B7F9E}.nv-o{background:#E9963F}
+.nw-list{display:flex;flex-direction:column;gap:14px}
+.nw{container-type:inline-size;position:relative;display:flex;flex-direction:column;gap:20px;padding:20px 0 0 20px;background:#faf6f0;border-radius:24px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.nw:hover,.nw:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,20,20,.1)}
+.nw-tag{position:relative;z-index:1;align-self:flex-start;border:1px solid;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:600;line-height:1.3}
+.nw-txt{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;padding-right:20px}
+.nw-txt h4{font-size:16px;font-weight:600;line-height:1.3}
+.nw-txt p{font-size:14px;line-height:1.45}
+.nw.has-art .nw-txt{max-width:270px}
+.nw-art{position:absolute;top:12px;right:-46px;width:210px;height:auto;pointer-events:none}
+.nw-go{position:relative;z-index:1;align-self:flex-end;padding:0 12px 12px 0}
+.nw:hover .fc2-btn,.nw:focus-visible .fc2-btn{transform:translateX(2px)}
+@container (max-width:400px){.nw.has-art .nw-txt{max-width:calc(100% - 96px)}.nw-art{width:150px;right:-44px;top:auto;bottom:8px}}
 
 @media (min-width:861px){
 .app{grid-template-columns:272px minmax(0,1fr)}
@@ -1447,18 +1451,22 @@ function fbCard(t){const pic=t.img?`<img src="img/${t.img}" alt="" loading="lazy
   return `<a href="#" class="fcard fc2" data-action="fbopen"><span class="fc2-pic"><span class="fc2-img">${pic}</span><span class="fc2-tag"><span class="fk ${t.kc}">${lbl}</span></span><span class="fc2-go"><span class="fc2-btn">${ic('right')}</span></span></span>
    <span class="fc2-body"><span class="fk ${t.kc} fc2-tagb">${lbl}</span><b>${t.t}</b><span class="fc2-meta">${t.date?`<span>${ic('cal')}${date}</span><span>${ic('clock')}${time}</span>`:''}${!t.date||t.f!=='Webinar'?`<span>${ic('cap')}${t.f}</span>`:''}${t.rec?`<span class="frec">${ic('play')}Aufzeichnung vorhanden</span>`:''}</span></span></a>`;}
 const NEWS=[
- {t:'Das Saatgut-Paket ist unterwegs',k:'Programm',d:'Alles für die 1. Pflanzung kommt bis Ende März an eure Schule.',w:[9,15]},
- {t:'Eisheiligen: Empfindliche Kulturen erst danach pflanzen',k:'Tipp',d:'Bohnen, Gurken und Tomaten erst ab Mitte Mai ins Beet.',w:[19,21]},
- {t:'Ferienbetreuung: So klappt die Übergabe an AckerBuddies',k:'Programm',d:'Checkliste für Gießplan, Schlüssel und Ernte in den Sommerferien.',w:[24,30],prio:2},
+ {t:'Das Saatgut-Paket ist unterwegs',k:'Programm',d:'Alles für die 1. Pflanzung kommt bis Ende März an eure Schule.',w:[9,15],img:'keimling.png'},
+ {t:'Eisheiligen: Empfindliche Kulturen erst danach pflanzen',k:'Tipp',d:'Bohnen, Gurken und Tomaten erst ab Mitte Mai ins Beet.',w:[19,21],img:'tomate.png'},
+ {t:'Eure Ferienhelfer*innen als AckerBuddy anmelden',k:'Programm',d:'Organisiert Ferienbetreuung für euren Schulacker mit Gießplan, Schlüssel und Ernte in den Ferien.',img:'news_giesskanne.png',w:[24,30],prio:2},
  {t:'Elena besucht euch am Do, 25.06.',k:'Termin',d:'Euer AckerCoach schaut sich die Beete an. Fragen gern vorher sammeln.',w:[25,26]},
  {t:'Wer hat Tipps gegen Schnecken?',k:'Forum',d:'14 Schulen teilen ihre Erfahrungen mit Schneckenzaun, Schafwolle und Co. im Forum.',w:[20,30]},
- {t:'Neue Rezeptkarte: Zucchini-Puffer',k:'Rezept',d:'Schnell, günstig und mit der ganzen Klasse machbar.',w:[27,36]},
+ {t:'Neue Rezeptkarte: Zucchini-Puffer',k:'Rezept',d:'Schnell, günstig und mit der ganzen Klasse machbar.',w:[27,36],img:'zucchini.png'},
  {t:'Hitzewelle angekündigt: So schützt ihr den Acker',k:'Wetter',d:'Mulchen, morgens gießen, Schatten für empfindliche Kulturen.',weather:'duerre'},
  {t:'Nachtfrost möglich: Vlies bereitlegen',k:'Wetter',d:'Empfindliche Kulturen abends abdecken und morgens wieder aufdecken.',weather:'frost'},
  {t:'Anmeldung zum Erntefest ist offen',k:'Termin',d:'Feiert eure Ernte mit Familien und Nachbarschaft.',w:[34,39]},
  {t:'Fortbildungsprogramm Herbst ist online',k:'Fortbildung',d:'Neu: Webinar zum Winterfest-Machen des Ackers.',w:[33,42]},
- {t:'Ferienbetreuung: So klappt die Übergabe an AckerBuddies',k:'Programm',d:'Checkliste für Gießplan, Schlüssel und Ernte in den Sommerferien.',w:[24,28]}
+ {t:'Eure Ferienhelfer*innen als AckerBuddy anmelden',k:'Programm',d:'Organisiert Ferienbetreuung für euren Schulacker mit Gießplan, Schlüssel und Ernte in den Ferien.',img:'news_giesskanne.png',w:[24,28]}
 ];
+/* News-Karte (Figma 327:4155): Kategorie-Tag, Titel, Teaser, optional Illustration rechts, Pfeil unten rechts */
+const NEWS_TAG={Programm:['AckerOrga','#bca3ce','#442c56'],Tipp:['Acker-Tipp','#C9E0A8','#2f5a14'],Termin:['Termin','#F6E08F','#5e4a05'],Forum:['Forum','#B9D6EE','#1d4a70'],Rezept:['Rezept','#F9C08A','#7a3300'],Wetter:['Wetter','#BFE3DA','#164a40'],Fortbildung:['Fortbildung','#CBD2F2','#28337a']};
+function newsCard(n){const t=NEWS_TAG[n.k]||NEWS_TAG.Programm;
+  return `<a href="#" class="nw${n.img?' has-art':''}" data-action="newsopen">${n.img?`<img class="nw-art" src="img/${n.img}" alt="">`:''}<span class="nw-tag" style="background:${t[1]};color:${t[2]};border-color:${t[2]}">${t[0]}</span><div class="nw-txt"><h4>${n.t}</h4><p>${n.d}</p></div><span class="nw-go"><span class="fc2-btn" aria-hidden="true">${ic('right')}</span></span></a>`;}
 
 const VARIANTS={
  A:{name:'Draufsicht',long:'A · Draufsicht',idea:'Der Acker schräg von oben, so wie man ihn vom Schulhof sieht.',
@@ -2272,8 +2280,7 @@ function renderBottom(){
   const cut=html.indexOf('<section class="card" aria-labelledby="fbh">');
   document.getElementById('exbox').innerHTML=html.slice(0,cut);
   document.getElementById('fbbox').innerHTML=html.slice(cut);
-  const NV={Programm:['nv-g','leaf'],Tipp:['nv-g','leaf'],Rezept:['nv-o','chef'],Termin:['nv-p','cal'],Forum:['nv-b','qchat'],Wetter:['nv-b','drop'],Fortbildung:['nv-p','cap']};
-  document.getElementById('newsbox').innerHTML=`<section aria-labelledby="nwh"><h2 id="nwh" class="sr">News</h2><div class="nv-list">${nw.map(n=>{const v=NV[n.k]||NV.Programm;return `<a href="#" class="nv ${v[0]}" data-action="newsopen"><span class="nv-ic">${ic(v[1])}</span><h4>${n.t}</h4><p>${n.d}</p><span class="nv-more">Weiterlesen ${ic('right')}</span></a>`;}).join('')}</div></section>`;
+  document.getElementById('newsbox').innerHTML=`<section aria-labelledby="nwh"><h2 id="nwh" class="sr">News</h2><div class="nw-list">${nw.map(newsCard).join('')}</div></section>`;
 }
 const NEWS_K={Programm:0,Tipp:1,Termin:2,Forum:3,Rezept:1,Wetter:4,Fortbildung:3};
 function renderDynamic(){renderHead();renderTwin();renderRight();renderBottom();if(state.page==='wissen')renderWissen();if(state.page==='unterricht')renderUnterricht();if(state.page==='profil')renderProfil();if(state.page==='me')renderMe();}
