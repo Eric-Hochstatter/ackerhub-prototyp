@@ -41,6 +41,7 @@ Weitere Regeln:
 - Kein Force-Push, kein `reset --hard` auf `main`.
 
 ## Subagenten (günstig zuerst)
+Verbindlich: Immer Subagent-getrieben arbeiten, um Tokens zu sparen. Design-Anpassungen setzt Sonnet (`builder`) um, Opus (Haupt-Session) ist nur Advisor.
 - `scout` (Haiku): Suchen/Lesen in der großen `index.html`, liefert Zeilennummern und Befunde, ändert nichts.
 - `builder` (Sonnet): setzt klar umrissene Änderungen in einem Feature-Worktree um.
 - `code-reviewer` (Haiku): reviewt den Diff Branch vs. `main`.
@@ -52,7 +53,7 @@ Die Haupt-Session plant, verteilt, prüft das Ergebnis in der Vorschau und spric
 
 ## Figma
 - Figma-Datei „UX-Design“ (`CVrMCEeIGxIuYPwzs2fDXM`). Vor `get_design_context` immer den Skill `figma-design-to-code` laden.
-- Assets aus Figma herunterladen und unter `img/` ablegen; keine temporären Figma-URLs im Code.
+- Assets kommen immer aus dem OneDrive-Ordner `~/Library/CloudStorage/OneDrive-HochschulefuerGestaltungSchwaebischGmuend/Acker-Assets` (Haupt-Ablage) und werden nach `img/` kopiert. Fehlt ein Asset: erst dort suchen (auch Unterordner), dann bei der Nutzerin nachfragen, ob es schon im OneDrive-Ordner liegt – keine Platzhalter oder Ersatzbilder. Keine temporären Figma-URLs im Code.
 - Figma-Code ist React/Tailwind-Referenz → in dieses Projekt übersetzen (eigenes CSS, vorhandene Tokens/Komponenten).
 
 ## Offene Punkte
