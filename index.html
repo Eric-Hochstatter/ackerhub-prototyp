@@ -658,8 +658,8 @@ main{padding:22px 28px 40px;display:flex;flex-direction:column;gap:18px;min-widt
 .an{position:relative;display:block;text-decoration:none;color:var(--ink);filter:drop-shadow(0 1px 2px rgba(20,20,20,.04)) drop-shadow(0 6px 20px rgba(20,20,20,.05));transition:filter .2s,transform .2s}
 .an:hover,.an:focus-visible{filter:drop-shadow(0 10px 28px rgba(20,20,20,.1));transform:translateY(-2px)}
 .an-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:20px;background:#fdfaf8;border-radius:20px;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='71'%3E%3Cpath d='M0 0C11.05 0 20 9.15 20 20.2 20 36.77 33.43 50.5 50 50.5 61.05 50.5 70 59.45 70 70.5V71H0Z'/%3E%3C/svg%3E") top right/70px 71px no-repeat,linear-gradient(#000 0 0) left top/calc(100% - 70px) 100% no-repeat,linear-gradient(#000 0 0) left bottom/100% calc(100% - 71px) no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='71'%3E%3Cpath d='M0 0C11.05 0 20 9.15 20 20.2 20 36.77 33.43 50.5 50 50.5 61.05 50.5 70 59.45 70 70.5V71H0Z'/%3E%3C/svg%3E") top right/70px 71px no-repeat,linear-gradient(#000 0 0) left top/calc(100% - 70px) 100% no-repeat,linear-gradient(#000 0 0) left bottom/100% calc(100% - 71px) no-repeat}
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='71'%3E%3Cpath d='M0 0C11.05 0 20 9.15 20 20.2 20 36.77 33.43 50.5 50 50.5 61.05 50.5 70 59.45 70 70.5V71H0Z'/%3E%3C/svg%3E") top right/70px 71px no-repeat,linear-gradient(#000,#000) left top/calc(100% - 70px) 100% no-repeat,linear-gradient(#000,#000) left bottom/100% calc(100% - 71px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='71'%3E%3Cpath d='M0 0C11.05 0 20 9.15 20 20.2 20 36.77 33.43 50.5 50 50.5 61.05 50.5 70 59.45 70 70.5V71H0Z'/%3E%3C/svg%3E") top right/70px 71px no-repeat,linear-gradient(#000,#000) left top/calc(100% - 70px) 100% no-repeat,linear-gradient(#000,#000) left bottom/100% calc(100% - 71px) no-repeat}
 .an-card h4{font-size:15.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;padding-right:48px}
 .an-card p{font-size:13.5px;line-height:1.45;color:var(--muted)}
 .an-more{display:inline-flex;align-items:center;gap:4px;margin-top:auto;align-self:flex-start;font-size:13px;font-weight:700;color:var(--at)}
@@ -1469,7 +1469,7 @@ const NEWS=[
 const NEWS_KIND={Programm:['#455a49','#455a49','img:news_ic_acker.svg:27:27'],Tipp:['#455a49','#455a49','img:news_ic_acker.svg:27:27'],Termin:['#bca3ce','#7d5f96','img:news_ic_termin.svg:22:23'],Forum:['#4c7b9a','#44708d','img:news_ic_forum.svg:25:23'],Wetter:['#4c7b9a','#44708d','drop'],Rezept:['#e9832a','#8a3d00','chef'],Fortbildung:['#bca3ce','#7d5f96','cap']};
 function newsCard(n){const k=NEWS_KIND[n.k]||NEWS_KIND.Programm,i=k[2].split(':');
   const icon=i[0]==='img'?`<img src="img/${i[1]}" width="${i[2]}" height="${i[3]}" alt="">`:ic(i[0]);
-  return `<a href="#" class="an" style="--ab:${k[0]};--at:${k[1]}" data-action="newsopen"><div class="an-card"><h4>${n.t}</h4><p>${n.d}</p><span class="an-more">Weiterlesen ${ic('right')}</span></div><span class="an-badge" title="${n.k}">${icon}</span></a>`;}
+  return `<a href="#" class="an" style="--ab:${k[0]};--at:${k[1]}" data-action="newsopen"><div class="an-card"><h4>${n.t}</h4><p>${n.d}</p><span class="an-more">Weiterlesen ${ic('right')}</span></div><span class="an-badge" title="${n.k}">${icon}<span class="sr">Kategorie: ${n.k}</span></span></a>`;}
 
 const VARIANTS={
  A:{name:'Draufsicht',long:'A · Draufsicht',idea:'Der Acker schräg von oben, so wie man ihn vom Schulhof sieht.',
@@ -2285,7 +2285,6 @@ function renderBottom(){
   document.getElementById('fbbox').innerHTML=html.slice(cut);
   document.getElementById('newsbox').innerHTML=`<section aria-labelledby="nwh"><h2 id="nwh" class="sr">News</h2><div class="an-list">${nw.map(newsCard).join('')}</div></section>`;
 }
-const NEWS_K={Programm:0,Tipp:1,Termin:2,Forum:3,Rezept:1,Wetter:4,Fortbildung:3};
 function renderDynamic(){renderHead();renderTwin();renderRight();renderBottom();if(state.page==='wissen')renderWissen();if(state.page==='unterricht')renderUnterricht();if(state.page==='profil')renderProfil();if(state.page==='me')renderMe();}
 /* ---------- AckerWissen ---------- */
 const WK_CATS=[
