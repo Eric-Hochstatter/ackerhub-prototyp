@@ -58,4 +58,4 @@ Die Haupt-Session plant, verteilt, prüft das Ergebnis in der Vorschau und spric
 
 ## Offene Punkte
 - `refactor/split-files`: Aufteilung in `css/` und `js/` laut `docs/structure-report.md` (vorher toten Code entfernen, Snapshot-Vergleich).
-- `feature/footer` (Figma 327:3762) wartet auf visuelles Approval. Der Footer nutzt die vorhandenen Partnerlogos statt der Figma-Exporte (figma.com war in der Ursprungs-Session gesperrt) – bei Gelegenheit gegen die Figma-Assets tauschen.
+- Footer (Figma 327:3762, gemergt): nutzt die vorhandenen Partnerlogos statt der Figma-Exporte – bei Gelegenheit gegen die Figma-Assets tauschen.
