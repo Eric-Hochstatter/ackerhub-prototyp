@@ -230,7 +230,7 @@ main{padding:22px 28px 40px;display:flex;flex-direction:column;gap:18px;min-widt
 .zoomin{animation:zoomin .45s cubic-bezier(.2,.7,.3,1)}
 @keyframes zoomin{from{opacity:0;transform:scale(.88);transform-origin:50% 0}to{opacity:1;transform:none}}
 @keyframes zoom{from{opacity:.25;transform:scale(.97)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.zoom,.zoomin{animation:none}.bcard:hover,.bedg:hover{transform:none}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.zoom,.zoomin{animation:none}.bcard:hover,.bedg:hover,.an:hover,.an:focus-visible,.nill:hover,.nill:focus-visible{transform:none}*{transition:none!important}}
 .twin svg text{font-family:var(--font)}
 .wc{filter:url(#wc)}
 .soil{filter:url(#wcSoil)}
@@ -652,18 +652,33 @@ main{padding:22px 28px 40px;display:flex;flex-direction:column;gap:18px;min-widt
 .fcols .fmeta .frec{color:#8a2b1d!important;font-weight:600}
 .fk{border-radius:999px;font-weight:700}
 .fk.k0{background:#F0A33C;color:#fff}.fk.k5{background:#B596D8;color:#fff}.fk.k1{background:#8DB85A;color:#fff}.fk.k3{background:#5B7F9E;color:#fff}.fk.k2{background:#A3485F;color:#fff}
-.nw-list{display:flex;flex-direction:column;gap:14px}
-.nw{container-type:inline-size;position:relative;display:flex;flex-direction:column;gap:20px;padding:20px 0 0 20px;background:#fff;border:1px solid #ecece8;box-shadow:0 1px 2px rgba(20,20,20,.04),0 6px 20px rgba(20,20,20,.05);border-radius:24px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
-.nw:hover,.nw:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,20,20,.1)}
-.nw-tag{position:relative;z-index:1;align-self:flex-start;border:1px solid;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:600;line-height:1.3}
-.nw-txt{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;padding-right:20px}
-.nw-txt h4{font-size:16px;font-weight:600;line-height:1.3}
-.nw-txt p{font-size:14px;line-height:1.45}
-.nw.has-art .nw-txt{max-width:270px}
-.nw-art{position:absolute;top:12px;right:-46px;width:210px;height:auto;pointer-events:none}
-.nw-go{position:relative;z-index:1;align-self:flex-end;padding:0 12px 12px 0}
-.nw:hover .fc2-btn,.nw:focus-visible .fc2-btn{transform:translateX(2px)}
-@container (max-width:400px){.nw.has-art .nw-txt{max-width:calc(100% - 96px)}.nw-art{width:150px;right:-44px;top:auto;bottom:8px}}
+/* AckerNews (Figma 371:4720): Karte mit Aussparung oben rechts für das runde Kategorie-Badge.
+   Die Aussparung ist eine 70×71-Maske oben rechts, der Rest der Karte dehnt sich frei → beliebige Breite/Höhe. */
+.an-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.an{position:relative;display:block;text-decoration:none;color:var(--ink);filter:drop-shadow(0 1px 2px rgba(20,20,20,.04)) drop-shadow(0 6px 20px rgba(20,20,20,.05));transition:filter .2s,transform .2s}
+.an:hover,.an:focus-visible{filter:drop-shadow(0 10px 28px rgba(20,20,20,.1));transform:translateY(-2px)}
+.an-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:20px;background:#fdfaf8;border-radius:20px;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='71'%3E%3Cpath d='M0 0C11.05 0 20 9.15 20 20.2 20 36.77 33.43 50.5 50 50.5 61.05 50.5 70 59.45 70 70.5V71H0Z'/%3E%3C/svg%3E") top right/70px 71px no-repeat,linear-gradient(#000,#000) left top/calc(100% - 70px) 100% no-repeat,linear-gradient(#000,#000) left bottom/100% calc(100% - 71px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='71'%3E%3Cpath d='M0 0C11.05 0 20 9.15 20 20.2 20 36.77 33.43 50.5 50 50.5 61.05 50.5 70 59.45 70 70.5V71H0Z'/%3E%3C/svg%3E") top right/70px 71px no-repeat,linear-gradient(#000,#000) left top/calc(100% - 70px) 100% no-repeat,linear-gradient(#000,#000) left bottom/100% calc(100% - 71px) no-repeat}
+.an-card h4{font-size:15.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;padding-right:48px}
+.an-card p{font-size:13.5px;line-height:1.45;color:var(--muted)}
+.an-more{display:inline-flex;align-items:center;gap:4px;margin-top:auto;align-self:flex-start;font-size:13px;font-weight:700;color:var(--at)}
+.an-more .ic{width:16px;height:16px;transition:transform .2s}
+.an:hover .an-more .ic,.an:focus-visible .an-more .ic{transform:translateX(2px)}
+.an-badge{position:absolute;top:1px;right:0;width:40px;height:40px;border-radius:50%;background:var(--ab);color:#fff;display:grid;place-items:center}
+.an-badge .ic{width:24px;height:24px;stroke-width:1.4}
+/* AckerNews Variante „Illustration“ (Figma 340:6419): weiße Karte, Ecke unten rechts eckig, Tag + Pfeil oben, Illustration unten rechts */
+.nill-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.nill{container-type:inline-size;position:relative;display:flex;flex-direction:column;gap:16px;padding:20px;min-height:180px;background:#fff;border:2px solid #d9d9d3;border-radius:24px 24px 0 24px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.nill:hover,.nill:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,20,20,.1)}
+.nill-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nill-tag{border:1px solid;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:600;line-height:1.3}
+.nill:hover .fc2-btn,.nill:focus-visible .fc2-btn{transform:translateX(2px)}
+.nill-txt{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;max-width:250px}
+.nill-txt h4{font-size:16px;font-weight:600;line-height:1.3}
+.nill-txt p{font-size:14px;line-height:1.45}
+.nill-art{position:absolute;right:var(--r);bottom:var(--b);width:var(--w);height:auto;pointer-events:none}
+@container (max-width:440px){.nill-txt{max-width:calc(100% - 84px)}.nill-art{width:calc(var(--w) * .62);right:calc(var(--r) * .62);bottom:calc(var(--b) * .62)}}
 
 @media (min-width:861px){
 .app{grid-template-columns:272px minmax(0,1fr)}
@@ -1032,6 +1047,8 @@ a.xc3:hover .xc3-go,.xc3-go:hover{transform:translateX(2px)}
             <button type="button" class="sbtn" data-action="info" id="vinfoBtn" style="justify-content:center">Varianten erklären und vergleichen</button>
             <div class="field"><label for="tlstyle">Zeitstrahl</label>
               <select id="tlstyle"><option value="klassisch">Klassisch (Farbflächen)</option><option value="struktur">Struktur (Farbflächen mit Erdtextur)</option><option value="erde">Erde (wie der Acker)</option></select></div>
+            <div class="field"><label for="newsstyle">AckerNews</label>
+              <select id="newsstyle"><option value="badge">Badge (Figma 371:4720)</option><option value="ill">Illustration (Figma 340:6419)</option></select></div>
             <div class="field"><label for="demo">Demo-Szenario</label>
               <select id="demo"><option value="normal">Normal</option><option value="duerre">Dürre</option><option value="frost">Frost</option><option value="ernte">Erntezeit</option></select></div>
             <div class="field"><label for="role">Deine Rolle</label>
@@ -1451,21 +1468,28 @@ function fbCard(t){const pic=t.img?`<img src="img/${t.img}" alt="" loading="lazy
   return `<a href="#" class="fcard fc2" data-action="fbopen"><span class="fc2-pic"><span class="fc2-img">${pic}</span><span class="fc2-tag"><span class="fk ${t.kc}">${lbl}</span></span><span class="fc2-go"><span class="fc2-btn">${ic('right')}</span></span></span>
    <span class="fc2-body"><span class="fk ${t.kc} fc2-tagb">${lbl}</span><b>${t.t}</b><span class="fc2-meta">${t.date?`<span>${ic('cal')}${date}</span><span>${ic('clock')}${time}</span>`:''}${!t.date||t.f!=='Webinar'?`<span>${ic('cap')}${t.f}</span>`:''}${t.rec?`<span class="frec">${ic('play')}Aufzeichnung vorhanden</span>`:''}</span></span></a>`;}
 const NEWS=[
- {t:'Das Saatgut-Paket ist unterwegs',k:'Programm',d:'Alles für die 1. Pflanzung kommt bis Ende März an eure Schule.',w:[9,15],img:'keimling.png'},
- {t:'Eisheiligen: Empfindliche Kulturen erst danach pflanzen',k:'Tipp',d:'Bohnen, Gurken und Tomaten erst ab Mitte Mai ins Beet.',w:[19,21],img:'tomate.png'},
- {t:'Eure Ferienhelfer*innen als AckerBuddy anmelden',k:'Programm',d:'Organisiert Ferienbetreuung für euren Schulacker mit Gießplan, Schlüssel und Ernte in den Ferien.',img:'news_giesskanne.png',w:[24,30],prio:2},
+ {t:'Das Saatgut-Paket ist unterwegs',k:'Programm',d:'Alles für die 1. Pflanzung kommt bis Ende März an eure Schule.',w:[9,15]},
+ {t:'Eisheiligen: Empfindliche Kulturen erst danach pflanzen',k:'Tipp',d:'Bohnen, Gurken und Tomaten erst ab Mitte Mai ins Beet.',w:[19,21]},
+ {t:'Ferienbetreuung: So klappt die Übergabe an AckerBuddies',k:'Programm',d:'Checkliste für Gießplan, Schlüssel und Ernte in den Sommerferien.',w:[24,30],prio:2},
  {t:'Elena besucht euch am Do, 25.06.',k:'Termin',d:'Euer AckerCoach schaut sich die Beete an. Fragen gern vorher sammeln.',w:[25,26]},
  {t:'Wer hat Tipps gegen Schnecken?',k:'Forum',d:'14 Schulen teilen ihre Erfahrungen mit Schneckenzaun, Schafwolle und Co. im Forum.',w:[20,30]},
- {t:'Neue Rezeptkarte: Zucchini-Puffer',k:'Rezept',d:'Schnell, günstig und mit der ganzen Klasse machbar.',w:[27,36],img:'zucchini.png'},
+ {t:'Neue Rezeptkarte: Zucchini-Puffer',k:'Rezept',d:'Schnell, günstig und mit der ganzen Klasse machbar.',w:[27,36]},
  {t:'Hitzewelle angekündigt: So schützt ihr den Acker',k:'Wetter',d:'Mulchen, morgens gießen, Schatten für empfindliche Kulturen.',weather:'duerre'},
  {t:'Nachtfrost möglich: Vlies bereitlegen',k:'Wetter',d:'Empfindliche Kulturen abends abdecken und morgens wieder aufdecken.',weather:'frost'},
  {t:'Anmeldung zum Erntefest ist offen',k:'Termin',d:'Feiert eure Ernte mit Familien und Nachbarschaft.',w:[34,39]},
  {t:'Fortbildungsprogramm Herbst ist online',k:'Fortbildung',d:'Neu: Webinar zum Winterfest-Machen des Ackers.',w:[33,42]}
 ];
-/* News-Karte (Figma 327:4155): Kategorie-Tag, Titel, Teaser, optional Illustration rechts, Pfeil unten rechts */
-const NEWS_TAG={Programm:['AckerOrga','#bca3ce','#442c56'],Tipp:['Acker-Tipp','#C9E0A8','#2f5a14'],Termin:['Termin','#F6E08F','#5e4a05'],Forum:['Forum','#B9D6EE','#1d4a70'],Rezept:['Rezept','#F9C08A','#7a3300'],Wetter:['Wetter','#BFE3DA','#164a40'],Fortbildung:['Fortbildung','#CBD2F2','#28337a']};
-function newsCard(n){const t=NEWS_TAG[n.k]||NEWS_TAG.Programm;
-  return `<a href="#" class="nw${n.img?' has-art':''}" data-action="newsopen">${n.img?`<img class="nw-art" src="img/${n.img}" alt="">`:''}<span class="nw-tag" style="background:${t[1]};color:${t[2]};border-color:${t[2]}">${t[0]}</span><div class="nw-txt"><h4>${n.t}</h4><p>${n.d}</p></div><span class="nw-go"><span class="fc2-btn" aria-hidden="true">${ic('right')}</span></span></a>`;}
+/* AckerNews-Karte (Figma 371:4720): Badge-Farbe, Linkfarbe (kontrastsicher abgedunkelt wo nötig), Icon */
+const NEWS_KIND={Programm:['#455a49','#455a49','img:news_ic_acker.svg:27:27'],Tipp:['#455a49','#455a49','img:news_ic_acker.svg:27:27'],Termin:['#bca3ce','#7d5f96','img:news_ic_termin.svg:22:23'],Forum:['#4c7b9a','#44708d','img:news_ic_forum.svg:25:23'],Wetter:['#4c7b9a','#44708d','drop'],Rezept:['#e9832a','#8a3d00','chef'],Fortbildung:['#bca3ce','#7d5f96','cap']};
+function newsCard(n){const k=NEWS_KIND[n.k]||NEWS_KIND.Programm,i=k[2].split(':');
+  const icon=i[0]==='img'?`<img src="img/${i[1]}" width="${i[2]}" height="${i[3]}" alt="">`:ic(i[0]);
+  return `<a href="#" class="an" style="--ab:${k[0]};--at:${k[1]}" data-action="newsopen"><div class="an-card"><h4>${n.t}</h4><p>${n.d}</p><span class="an-more">Weiterlesen ${ic('right')}</span></div><span class="an-badge" title="${n.k}">${icon}<span class="sr">Kategorie: ${n.k}</span></span></a>`;}
+/* Variante „Illustration“ (Figma 340:6419): Tag je Kategorie, Illustration [Breite, right, bottom, Höhe] aus Figma */
+const NB_TAG={orga:['AckerOrga','#bca3ce','#442c56'],info:['AckerInfos','#c1d513','#283e36']};
+const NB_KIND={Programm:['orga','giesskanne'],Termin:['orga','kalender'],Fortbildung:['orga','kalender'],Tipp:['info','schubkarre'],Forum:['info','schubkarre'],Wetter:['info','schubkarre'],Rezept:['info','schubkarre']};
+const NB_ART={giesskanne:[165,-16,-25,162],kalender:[193,-30,8,129],schubkarre:[179,-27,4,130]};
+function newsCardIll(n){const k=NB_KIND[n.k]||NB_KIND.Programm,t=NB_TAG[k[0]],a=NB_ART[k[1]];
+  return `<a href="#" class="nill" data-action="newsopen"><img class="nill-art" src="img/news_ill_${k[1]}.png" width="${a[0]}" height="${a[3]}" alt="" style="--w:${a[0]}px;--r:${a[1]}px;--b:${a[2]}px"><span class="nill-top"><span class="nill-tag" style="background:${t[1]};color:${t[2]};border-color:${t[2]}">${t[0]}<span class="sr"> · Kategorie: ${n.k}</span></span><span class="fc2-btn" aria-hidden="true">${ic('right')}</span></span><div class="nill-txt"><h4>${n.t}</h4><p>${n.d}</p></div></a>`;}
 
 const VARIANTS={
  A:{name:'Draufsicht',long:'A · Draufsicht',idea:'Der Acker schräg von oben, so wie man ihn vom Schulhof sieht.',
@@ -1497,7 +1521,7 @@ const CMP=[
 
 /* ---------- Zustand ---------- */
 const state={
- tlStyle:'klassisch', page:'start', wissen:{cat:'',veg:null}, unt:{fach:'',q:'',fmt:'',sea:'',dur:'',saved:['m8','m14'],plan:[{mat:'m1',d:5},{mat:'m4',d:15},{mat:'m8',d:20},{mat:'m23',d:5}]}, week:TODAY, weather:'normal', role:'haupt', variant:'B',
+ tlStyle:'klassisch', newsStyle:'badge', page:'start', wissen:{cat:'',veg:null}, unt:{fach:'',q:'',fmt:'',sea:'',dur:'',saved:['m8','m14'],plan:[{mat:'m1',d:5},{mat:'m4',d:15},{mat:'m8',d:20},{mat:'m23',d:5}]}, week:TODAY, weather:'normal', role:'haupt', variant:'B',
  view:{level:'overview',bed:null,i:null},
  checked:{}, assign:{}, corr:{'3-3':{problem:{text:'Schnecken',w:23}}},
  probOpen:null, showInfo:false, showCmp:false, recapOpen:false, tasksOpen:false,
@@ -2279,9 +2303,8 @@ function renderBottom(){
   const cut=html.indexOf('<section class="card" aria-labelledby="fbh">');
   document.getElementById('exbox').innerHTML=html.slice(0,cut);
   document.getElementById('fbbox').innerHTML=html.slice(cut);
-  document.getElementById('newsbox').innerHTML=`<section aria-labelledby="nwh"><h2 id="nwh" class="sr">News</h2><div class="nw-list">${nw.map(newsCard).join('')}</div></section>`;
+  document.getElementById('newsbox').innerHTML=`<section aria-labelledby="nwh"><h2 id="nwh" class="sr">News</h2>${state.newsStyle==='ill'?`<div class="nill-list">${nw.map(newsCardIll).join('')}</div>`:`<div class="an-list">${nw.map(newsCard).join('')}</div>`}</section>`;
 }
-const NEWS_K={Programm:0,Tipp:1,Termin:2,Forum:3,Rezept:1,Wetter:4,Fortbildung:3};
 function renderDynamic(){renderHead();renderTwin();renderRight();renderBottom();if(state.page==='wissen')renderWissen();if(state.page==='unterricht')renderUnterricht();if(state.page==='profil')renderProfil();if(state.page==='me')renderMe();}
 /* ---------- AckerWissen ---------- */
 const WK_CATS=[
@@ -2630,6 +2653,7 @@ document.addEventListener('keydown',e=>{
 });
 document.getElementById('demo').addEventListener('change',e=>{state.weather=e.target.value;if(state.weather==='ernte'){state.week=36;updateMarker();toast('Erntezeit: Die Zeitleiste springt auf KW 36.');}renderDynamic();});
 document.getElementById('tlstyle').addEventListener('change',e=>{state.tlStyle=e.target.value;renderTimeline();});
+document.getElementById('newsstyle').addEventListener('change',e=>{state.newsStyle=e.target.value;renderBottom();});
 document.getElementById('variant').addEventListener('change',e=>{state.variant=e.target.value;state.anim=true;try{history.replaceState(null,'','#variante-'+state.variant.toLowerCase());}catch(_){}renderTwin();});
 (function(){const b=document.getElementById('sbtn'),pp=document.getElementById('spop');
   const set=o=>{pp.hidden=!o;b.setAttribute('aria-expanded',o);};
